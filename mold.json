@@ -1,16 +1,16 @@
 {
-  "product_id": "larkspur-pantry-608dee",
+  "product_id": "larkspur-pantry-ba234b",
   "client": "Larkspur Pantry",
-  "run_id": "01a28ebb-6d3a-73d7-8bc7-a68a49021df7",
-  "built_at": "2026-12-19T14:38:32+00:00",
+  "run_id": "01a28f52-69fb-7567-99eb-d01f6ccd28ce",
+  "built_at": "2026-12-19T17:22:09+00:00",
   "rules": [],
   "policy_text": "Tell us your allergens in your account; we never pack a meal containing one of them.\n\nYou can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
   "numbers": {
     "approval_limit": {
-      "value": "20.00",
+      "value": "299.99",
       "default": false,
-      "source": "change order larkspur-change-1",
-      "said": "over \u20ac20 need Aoife's approval in #accounts (no approv"
+      "source": "answer #27 (aoife)",
+      "said": "\u20ac300.00 or more need my approv"
     },
     "label_fee": {
       "value": "8.00",
@@ -120,13 +120,6 @@
     "max_returns_90d"
   ],
   "questions_asked": 30,
-  "changes": [
-    {
-      "order_id": "larkspur-change-1",
-      "effective": "2026-03-10T13:00:00Z",
-      "text": "Two changes from now: refunds for missing items over \u20ac20 need Aoife's approval in #accounts (no approval was needed below \u20ac300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00."
-    }
-  ],
-  "version": "1.1.0",
-  "approval_channel": "accounts"
+  "changes": [],
+  "version": "1.0.0"
 }

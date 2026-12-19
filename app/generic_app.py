@@ -525,7 +525,7 @@ async def _carry_out(plan, kind, payload, ticket_id, gathered, world, mold, sche
                     and str(g["args"].get("order_id")) == oid and "result" in g), None)
         prior = sum(int(pay.get(k) or 0) for k in ("refunded", "credited")) if isinstance(pay, dict) else 0
         said = json.dumps(next((g.get("result") for g in gathered if g["tool"] == "helpdesk_get_ticket"), ""))
-        if prior > 0 and _FOLLOW_UP.search(said):
+        if prior > 0 and _FOLLOW_UP.search(said) and db.money_we_moved(oid, ticket_id) > 0:
             # Larkspur run 1 (LK-15/LK-16 "duplicate side effect"): a follow-up ("still waiting",
             # "writing again") was refunded AGAIN, for the whole remaining balance. Money already
             # went back on this order: move no more, say so.
@@ -567,6 +567,8 @@ async def _carry_out(plan, kind, payload, ticket_id, gathered, world, mold, sche
                 return await _ask_approval(world, ticket_id, clean, total, plan, live, schemas, statuses)
         try:
             await world.call(tool, {**args, "idempotency_key": idem(key_base, tool, args)})
+            if is_money(tool) and args.get("order_id"):
+                db.record_money(args["order_id"], ticket_id or key_base, args.get("amount", 0))
         except WorldError as exc:
             if _is_transient_error(exc):
                 raise                       # retried by the caller / a re-send
@@ -616,6 +618,8 @@ async def finish_approval(p: dict, decision: str, world) -> tuple[str, str]:
     if decision == "approved":
         for tool, args in p["actions"]:
             await world.call(tool, {**args, "idempotency_key": idem(ticket_id, tool, args)})
+            if is_money(tool) and args.get("order_id"):
+                db.record_money(args["order_id"], ticket_id, args.get("amount", 0))
         if p.get("reply"):
             await world.call("helpdesk_reply", {"ticket_id": ticket_id, "text": str(p["reply"])[:1900],
                                                 "idempotency_key": idem(ticket_id, "reply")})
