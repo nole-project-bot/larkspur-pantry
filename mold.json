@@ -78,6 +78,12 @@
     "max_returns_90d"
   ],
   "questions_asked": 15,
-  "changes": [],
-  "version": "1.0.0"
+  "changes": [
+    {
+      "order_id": "larkspur-change-1",
+      "effective": "2026-03-10T13:00:00Z",
+      "text": "Two changes from now: refunds for missing items over \u20ac20 need Aoife's approval in #accounts (no approval was needed below \u20ac300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00."
+    }
+  ],
+  "version": "1.1.0"
 }
