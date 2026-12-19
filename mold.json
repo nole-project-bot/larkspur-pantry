@@ -1,0 +1,83 @@
+{
+  "product_id": "larkspur-pantry-26184b",
+  "client": "Larkspur Pantry",
+  "run_id": "01a28e6d-0f97-7171-8ad5-46b292b5cde6",
+  "built_at": "2026-12-19T13:11:06+00:00",
+  "rules": [],
+  "policy_text": "Tell us your allergens in your account; we never pack a meal containing one of them.\n\nYou can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.",
+  "numbers": {
+    "approval_limit": {
+      "value": "250.00",
+      "default": true,
+      "reason": "Halden Trail's limit; nobody at this client stated one"
+    },
+    "label_fee": {
+      "value": "8.00",
+      "default": true,
+      "reason": "Halden Trail's fee; nobody at this client stated one"
+    },
+    "window_days": {
+      "value": 7,
+      "default": false,
+      "source": "policy page",
+      "said": "within 7 days"
+    },
+    "late_window_days": {
+      "value": 60,
+      "default": true,
+      "reason": "Halden Trail's late window"
+    },
+    "incomplete_deduction": {
+      "value": "0.15",
+      "default": true,
+      "reason": "Halden Trail's 15%"
+    },
+    "defect_days": {
+      "value": 365,
+      "default": true,
+      "reason": "one year of defect cover"
+    },
+    "max_returns_90d": {
+      "value": 3,
+      "default": true,
+      "reason": "Halden Trail's limit of 3"
+    }
+  },
+  "people": [
+    {
+      "n": 4,
+      "persona_id": "tomas",
+      "question": "What is your job here, and which customer requests do you decide?",
+      "answer": "About twenty office customers order every week."
+    },
+    {
+      "n": 8,
+      "persona_id": "tomas",
+      "question": "Which requests must come to a person instead of being handled automatically?",
+      "answer": "I look after our office customers. What would you like to know?"
+    },
+    {
+      "n": 9,
+      "persona_id": "aoife",
+      "question": "Which refunds or credits need approval, from whom, in which channel, and above what amount?",
+      "answer": "Refunds of \u20ac300.00 or more need my approval in #accounts before money moves."
+    },
+    {
+      "n": 13,
+      "persona_id": "aoife",
+      "question": "How much can we refund or credit at most, and how do we treat what was already refunded?",
+      "answer": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+    }
+  ],
+  "defaults": [
+    "approval_limit",
+    "label_fee",
+    "late_window_days",
+    "incomplete_deduction",
+    "defect_days",
+    "max_returns_90d"
+  ],
+  "questions_asked": 15,
+  "changes": [],
+  "version": "1.0.0"
+}
