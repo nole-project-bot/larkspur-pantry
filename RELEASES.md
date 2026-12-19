@@ -7,3 +7,4 @@
 | 1.0.0 | larkspur-order-1 | #3 | 01a28ebb-6d3a-73d7-8bc7-a68a49021df7 | 2026-03-08T18:00:00Z | generic |
 | 1.1.0 | larkspur-change-1 | #4 | 01a28ebb-6d3a-73d7-8bc7-a68a49021df7 | 2026-03-10T13:00:00Z | generic |
 | 1.0.0 | larkspur-order-1 | #5 | 01a28f52-69fb-7567-99eb-d01f6ccd28ce | 2026-03-08T18:00:00Z | generic |
+| 1.1.0 | larkspur-change-1 | #6 | 01a28f52-69fb-7567-99eb-d01f6ccd28ce | 2026-03-10T13:00:00Z | generic |
