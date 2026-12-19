@@ -404,7 +404,11 @@ _COUNT_WORDS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "fiv
 _NUM = r"(\d+|a|an|one|two|three|four|five|six)"
 _PROBLEM = re.compile(r"missing|spoil|damaged|broken|never (?:arrived|came)|didn't (?:arrive|come)|"
                       r"not (?:in|delivered)|wrong|allerg|smell|\boff\b|mou?ld|leak|crushed|short", re.I)
-_WHOLE = re.compile(r"whole box|whole order|entire (?:box|order)|never (?:arrived|came)|didn't (?:arrive|come)|"
+# The whole box counts as lost only when the text says so (Larkspur LK-10, runs 2 and 3: "the whole
+# box arrived but a meal was missing" is one meal, not the whole box).
+_WHOLE = re.compile(r"(?:whole|entire) (?:box|order)(?:\s+\w*\d\w*)?\s+(?:was |is |has |arrived |came )?"
+                    r"(?:never|not|didn't|did not|wasn't|missing|lost|went missing|spoiled|damaged|ruined|"
+                    r"smashed|inedible)|never (?:arrived|came)|didn't (?:arrive|come)|"
                     r"nothing (?:arrived|came)", re.I)
 _GENERIC = {"meal", "meals", "delivery", "packing", "and", "the", "box", "item", "items"}
 
